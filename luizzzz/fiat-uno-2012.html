@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detalhes do Fiat Uno 2012 - PopCar">
+  <meta name="keywords" content="Fiat Uno, 2012, carro usado, venda de carros, PopCar">
+  <title>Fiat Uno 2012 - PopCar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary-bg: #1F2A44; /* Dark Blue-Gray */
+      --primary-accent: #D32F2F; /* Muted Red */
+      --secondary-accent: #374151; /* Dark Gray */
+    }
+    body {
+      background-color: var(--primary-bg);
+      color: #E5E7EB;
+    }
+    nav, footer {
+      background-color: var(--secondary-accent);
+    }
+    .btn-primary {
+      background-color: var(--primary-accent);
+    }
+    .btn-primary:hover {
+      background-color: #B91C1C;
+    }
+    .text-primary {
+      color: var(--primary-accent);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+  <!-- Navbar -->
+  <nav class="text-white p-4 sticky top-0 z-10 shadow-lg" aria-label="Navegação principal">
+    <div class="container mx-auto flex justify-between items-center">
+      <a href="index.html#home" aria-label="Ir para página inicial do PopCar">
+        <img src="popcar-logo.png" alt="Logo PopCar" class="h-10">
+      </a>
+      <div class="flex items-center space-x-6">
+        <ul class="flex space-x-6">
+          <li><a href="index.html#home" class="hover:text-gray-300 transition" aria-label="Ir para Início">Início</a></li>
+          <li><a href="index.html#carros" class="hover:text-gray-300 transition" aria-label="Ir para Carros">Carros</a></li>
+          <li><a href="index.html#anunciar" class="hover:text-gray-300 transition" aria-label="Ir para Anunciar">Anunciar</a></li>
+          <li><a href="index.html#sobre" class="hover:text-gray-300 transition" aria-label="Ir para Sobre">Sobre</a></li>
+          <li><a href="index.html#contato" class="hover:text-gray-300 transition" aria-label="Ir para Contato">Contato</a></li>
+        </ul>
+        <a href="index.html#login" class="btn-primary text-white py-2 px-4 rounded-lg" aria-label="Login ou Cadastro">Login/Cadastro</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Car Details Section -->
+  <section class="py-16" style="background-color: #2D3748;">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8 text-primary">Fiat Uno 2012</h2>
+      <div class="max-w-3xl mx-auto">
+        <div class="relative mb-6">
+          <img id="mainImage_4" src="uno.webp" alt="Fiat Uno 2012 - Imagem 1" class="w-full h-96 object-cover rounded-lg" loading="lazy">
+          <button onclick="prevImage(4)" id="prevImage_4" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white p-2 rounded-full hover:bg-gray-700 opacity-50" aria-label="Imagem anterior" disabled>
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+          </button>
+          <button onclick="nextImage(4)" id="nextImage_4" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white p-2 rounded-full hover:bg-gray-700" aria-label="Próxima imagem">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </button>
+          <div class="flex gap-2 mt-2 justify-center">
+            <img src="uno.webp" alt="Fiat Uno 2012 - Miniatura 1" class="w-16 h-12 object-cover rounded-lg cursor-pointer" onclick="changeImage(4, 0)" loading="lazy">
+            <img src="uno2.webp" alt="Fiat Uno 2012 - Miniatura 2" class="w-16 h-12 object-cover rounded-lg cursor-pointer" onclick="changeImage(4, 1)" loading="lazy">
+            <img src="uno3.webp" alt="Fiat Uno 2012 - Miniatura 3" class="w-16 h-12 object-cover rounded-lg cursor-pointer" onclick="changeImage(4, 2)" loading="lazy">
+            <img src="uno4.webp" alt="Fiat Uno 2012 - Miniatura 4" class="w-16 h-12 object-cover rounded-lg cursor-pointer" onclick="changeImage(4, 3)" loading="lazy">
+            <img src="uno5.webp" alt="Fiat Uno 2012 - Miniatura 5" class="w-16 h-12 object-cover rounded-lg cursor-pointer" onclick="changeImage(4, 4)" loading="lazy">
+          </div>
+        </div>
+        <p class="text-gray-300 mb-4">Fiat Uno 2012 restaurado, com pintura nova e interior renovado. Econômico e confiável.</p>
+        <p class="text-gray-300">Marca: Fiat</p>
+        <p class="text-gray-300">Ano: 2012</p>
+        <p class="text-gray-300">Quilometragem: 95.000 km</p>
+        <p class="text-gray-300">Localização: Curitiba, PR</p>
+        <p class="text-gray-300">Condição: Restaurado</p>
+        <p class="text-primary font-bold mt-2">R$ 28.000</p>
+        <div class="flex justify-center mt-6">
+          <a href="index.html#carros" class="btn-primary text-white py-3 px-6 rounded-lg transition mr-4" aria-label="Voltar para a página principal">Voltar para a Página Principal</a>
+          <a href="https://wa.me/?text=Olá,%20estou%20interessado%20no%20Fiat%20Uno%202012.%20Pode%20me%20enviar%20mais%20detalhes?" target="_blank" class="bg-green-500 text-white py-3 px-6 rounded-lg hover:bg-green-600 transition" aria-label="Entrar em contato via WhatsApp">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-white p-4 text-center">
+    <p>&copy; 2025 PopCar. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    const car = {
+      id: 4,
+      images: ["uno.webp", "uno2.webp", "uno3.webp", "uno4.webp", "uno5.webp"]
+    };
+    let currentImageIndex = 0;
+
+    function changeImage(carId, index) {
+      currentImageIndex = index;
+      const mainImage = document.getElementById(`mainImage_${carId}`);
+      mainImage.src = car.images[index];
+      mainImage.alt = `Fiat Uno 2012 - Imagem ${index + 1}`;
+      updateNavigationButtons(carId);
+    }
+
+    function prevImage(carId) {
+      if (currentImageIndex > 0) {
+        currentImageIndex--;
+        changeImage(carId, currentImageIndex);
+      }
+    }
+
+    function nextImage(carId) {
+      if (currentImageIndex < car.images.length - 1) {
+        currentImageIndex++;
+        changeImage(carId, currentImageIndex);
+      }
+    }
+
+    function updateNavigationButtons(carId) {
+      const prevButton = document.getElementById(`prevImage_${carId}`);
+      const nextButton = document.getElementById(`nextImage_${carId}`);
+      prevButton.disabled = currentImageIndex === 0;
+      nextButton.disabled = currentImageIndex === car.images.length - 1;
+      prevButton.classList.toggle('opacity-50', prevButton.disabled);
+      nextButton.classList.toggle('opacity-50', nextButton.disabled);
+    }
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>

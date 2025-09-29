@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PopCar - Plataforma para comprar e vender carros populares com segurança e praticidade.">
+  <meta name="keywords" content="carros populares, usados, fiat palio, volkswagen gol, chevrolet onix, venda de carros">
+  <title>PopCar - Venda de Carros Populares</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary-bg: #1F2A44; /* Dark Blue-Gray */
+      --primary-accent: #D32F2F; /* Muted Red */
+      --secondary-accent: #374151; /* Dark Gray */
+    }
+    body {
+      background-color: var(--primary-bg);
+      color: #E5E7EB;
+    }
+    nav, footer {
+      background-color: var(--secondary-accent);
+    }
+    .btn-primary {
+      background-color: var(--primary-accent);
+    }
+    .btn-primary:hover {
+      background-color: #B91C1C;
+    }
+    .text-primary {
+      color: var(--primary-accent);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+  <!-- Navbar -->
+  <nav class="text-white p-4 sticky top-0 z-10 shadow-lg" aria-label="Navegação principal">
+    <div class="container mx-auto flex justify-between items-center">
+      <a href="#home" aria-label="Ir para página inicial do PopCar">
+        <img src="popcar-logo.png" alt="Logo PopCar" class="h-10">
+      </a>
+      <div class="flex items-center space-x-6">
+        <ul class="flex space-x-6">
+          <li><a href="#home" class="hover:text-gray-300 transition" aria-label="Ir para Início">Início</a></li>
+          <li><a href="#carros" class="hover:text-gray-300 transition" aria-label="Ir para Carros">Carros</a></li>
+          <li><a href="#anunciar" class="hover:text-gray-300 transition" aria-label="Ir para Anunciar">Anunciar</a></li>
+          <li><a href="#sobre" class="hover:text-gray-300 transition" aria-label="Ir para Sobre">Sobre</a></li>
+          <li><a href="#contato" class="hover:text-gray-300 transition" aria-label="Ir para Contato">Contato</a></li>
+        </ul>
+        <a href="#login" class="btn-primary text-white py-2 px-4 rounded-lg" aria-label="Login ou Cadastro">Login/Cadastro</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="bg-cover bg-center h-96 flex items-center justify-center" style="background-image: url('https://source.unsplash.com/random/1600x900?car')">
+    <div class="text-center text-white bg-black bg-opacity-50 p-8 rounded-lg">
+      <h2 class="text-4xl font-bold mb-4">Bem-vindo ao PopCar</h2>
+      <p class="text-lg">A plataforma para comprar e vender carros populares com segurança e praticidade.</p>
+      <a href="#carros" class="mt-6 inline-block btn-primary text-white py-3 px-6 rounded-lg transition" aria-label="Ver lista de carros">Ver Carros</a>
+    </div>
+  </section>
+
+  <!-- Carros Section -->
+  <section id="carros" class="py-16" style="background-color: #2D3748;">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8 text-primary">Nossos Carros</h2>
+      <div class="max-w-3xl mx-auto mb-8">
+        <div class="flex flex-col md:flex-row gap-4">
+          <input id="searchInput" type="text" placeholder="Buscar por modelo..." class="w-full md:w-1/3 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Buscar por modelo do carro">
+          <select id="brandFilter" class="p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Filtrar por marca">
+            <option value="">Filtrar por marca</option>
+            <option value="Fiat">Fiat</option>
+            <option value="Volkswagen">Volkswagen</option>
+            <option value="Chevrolet">Chevrolet</option>
+          </select>
+          <select id="yearFilter" class="p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Filtrar por ano">
+            <option value="">Filtrar por ano</option>
+            <option value="2010">Antes de 2010</option>
+            <option value="2015">2010-2015</option>
+            <option value="2020">2015-2020</option>
+            <option value="2025">2020-2025</option>
+          </select>
+          <select id="priceFilter" class="p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Filtrar por preço">
+            <option value="">Filtrar por preço</option>
+            <option value="30000">Até R$30.000</option>
+            <option value="50000">R$30.000 - R$50.000</option>
+            <option value="50001">Acima de R$50.000</option>
+          </select>
+          <input id="locationFilter" type="text" placeholder="Localização..." class="p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Filtrar por localização">
+          <input id="mileageFilter" type="number" placeholder="Quilometragem máxima" class="p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Filtrar por quilometragem">
+        </div>
+      </div>
+      <div id="carList" class="grid grid-cols-1 md:grid-cols-3 gap-6" role="list"></div>
+      <!-- Top Sellers and Latest Offers -->
+      <div class="mt-12">
+        <h3 class="text-2xl font-bold text-center mb-6 text-primary">Mais Vendidos</h3>
+        <div id="topSellers" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+      <div class="mt-12">
+        <h3 class="text-2xl font-bold text-center mb-6 text-primary">Últimas Ofertas</h3>
+        <div id="latestOffers" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Anunciar Section -->
+  <section id="anunciar" class="py-16" style="background-color: #2D3748;">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8 text-primary">Anuncie seu Carro</h2>
+      <div class="max-w-lg mx-auto">
+        <input id="carModel" type="text" placeholder="Modelo do Carro" class="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Modelo do Carro">
+        <input id="carYear" type="number" placeholder="Ano" class="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Ano do Carro">
+        <input id="carPrice" type="number" placeholder="Preço" class="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Preço do Carro">
+        <input id="carMileage" type="number" placeholder="Quilometragem" class="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Quilometragem do Carro">
+        <input id="carLocation" type="text" placeholder="Localização" class="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Localização do Carro">
+        <button onclick="submitCarListing()" class="btn-primary text-white py-3 px-6 rounded-lg transition" aria-label="Enviar Anúncio">Enviar Anúncio</button>
+        <div id="listingFeedback" class="mt-4 text-sm" role="alert"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre Section -->
+  <section id="sobre" class="py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8 text-primary">Sobre o PopCar</h2>
+      <div class="max-w-3xl mx-auto text-gray-300">
+        <p class="mb-4">O PopCar é a plataforma ideal para quem busca comprar ou vender carros populares com segurança e praticidade. Nosso objetivo é oferecer uma experiência confiável, com informações verificadas e suporte eficiente para os usuários. Trabalhamos para conectar compradores e vendedores, garantindo transparência em todas as negociações.</p>
+        <p>Com filtros avançados, cadastro seguro e design responsivo, o PopCar é a solução perfeita para o comércio de veículos acessíveis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato Section -->
+  <section id="contato" class="py-16">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-8 text-primary">Entre em Contato</h2>
+      <p class="text-gray-300 mb-6">Interessado em anunciar ou comprar um carro popular? Deixe sua mensagem!</p>
+      <div class="max-w-lg mx-auto">
+        <input id="contactName" type="text" placeholder="Seu Nome" class="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Seu Nome">
+        <input id="contactEmail" type="email" placeholder="Seu E-mail" class="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Seu E-mail">
+        <textarea id="contactMessage" placeholder="Sua Mensagem" class="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" rows="5" aria-label="Sua Mensagem"></textarea>
+        <button onclick="submitContact()" class="btn-primary text-white py-3 px-6 rounded-lg transition" aria-label="Enviar Mensagem">Enviar Mensagem</button>
+        <div id="contactFeedback" class="mt-4 text-sm" role="alert"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login/Cadastro Section -->
+  <section id="login" class="py-16" style="background-color: #2D3748;">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-8 text-primary">Login ou Cadastro</h2>
+      <div class="max-w-lg mx-auto">
+        <input id="registerName" type="text" placeholder="Nome Completo" class="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Nome Completo">
+        <input id="registerEmail" type="email" placeholder="E-mail" class="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="E-mail">
+        <input id="registerPassword" type="password" placeholder="Senha" class="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Senha">
+        <input id="confirmPassword" type="password" placeholder="Confirme a Senha" class="w-full p-3 mb-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent" aria-label="Confirme a Senha">
+        <label class="flex items-center mb-4">
+          <input type="checkbox" id="terms" class="mr-2" aria-label="Aceitar termos de uso">
+          <span class="text-sm text-gray-300">Aceito os <a href="#" class="text-primary">termos de uso</a></span>
+        </label>
+        <button onclick="submitRegistration()" class="btn-primary text-white py-3 px-6 rounded-lg transition" aria-label="Cadastrar">Cadastrar</button>
+        <div id="registerFeedback" class="mt-4 text-sm" role="alert"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-white p-4 text-center">
+    <p>&copy; 2025 PopCar. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Car database for popular cars
+    const cars = [
+      {
+        id: 1,
+        brand: "Fiat",
+        model: "Palio 2015",
+        year: 2015,
+        price: 35000,
+        mileage: 80000,
+        location: "São Paulo, SP",
+        condition: "Bom estado",
+        images: ["fiat-palio.jpg", "fiat-palio-2.jpg", "fiat-palio-3.jpg", "palio5.jpg"],
+        description: "Fiat Palio 2015 em bom estado, com motor 1.4 revisado, IPVA pago e pneus novos. Ideal para uso diário."
+      },
+      {
+        id: 2,
+        brand: "Volkswagen",
+        model: "Gol 2018",
+        year: 2018,
+        price: 42000,
+        mileage: 60000,
+        location: "Rio de Janeiro, RJ",
+        condition: "Excelente",
+        images: ["gol.webp", "gol2.webp", "gol3.webp", "gol4.webp"],
+        description: "Volkswagen Gol 2018 em excelente estado, com baixa quilometragem e manutenção em dia. Perfeito para quem busca economia."
+      },
+      {
+        id: 3,
+        brand: "Chevrolet",
+        model: "Onix 2020",
+        year: 2020,
+        price: 55000,
+        mileage: 45000,
+        location: "Belo Horizonte, MG",
+        condition: "Como novo",
+        images: ["onix.jpg", "onix2.jpg", "onix3.jpg", "onix4.jpg"],
+        description: "Chevrolet Onix 2020, como novo, com garantia de procedência e revisões em concessionária."
+      },
+      {
+        id: 4,
+        brand: "Fiat",
+        model: "Uno 2012",
+        year: 2012,
+        price: 28000,
+        mileage: 95000,
+        location: "Curitiba, PR",
+        condition: "Restaurado",
+        images: ["uno.webp", "uno2.webp", "uno3.webp", "uno4.webp", "uno5.webp"],
+        description: "Fiat Uno 2012 restaurado, com pintura nova e interior renovado. Econômico e confiável."
+      },
+      {
+        id: 5,
+        brand: "Volkswagen",
+        model: "Fox 2016",
+        year: 2016,
+        price: 39000,
+        mileage: 70000,
+        location: "Porto Alegre, RS",
+        condition: "Bom estado",
+        images: ["fox.webp", "fox2.webp", "fox3.webp", "fox4.webp", "fox5.webp"],
+        description: "Volkswagen Fox 2016 em bom estado, com motor 1.6 e documentação em dia. Ótima opção para quem busca conforto."
+      }
+    ];
+
+    // Function to render car listings
+    function renderCars(carArray, containerId) {
+      const carList = document.getElementById(containerId);
+      carList.innerHTML = '';
+      carArray.forEach(car => {
+        const carCard = `
+          <div class="bg-gray-700 p-4 rounded-lg shadow-lg">
+            <div class="relative mb-4" role="region" aria-live="polite">
+              <img id="mainImage_${car.id}" src="${car.images[0]}" alt="${car.model} - Imagem 1" class="w-full h-48 object-cover rounded-lg" loading="lazy">
+              <button onclick="prevImage(${car.id})" id="prevImage_${car.id}" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white p-2 rounded-full hover:bg-gray-700" aria-label="Imagem anterior" disabled>
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+              </button>
+              <button onclick="nextImage(${car.id})" id="nextImage_${car.id}" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white p-2 rounded-full hover:bg-gray-700" aria-label="Próxima imagem">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              </button>
+              <div class="flex gap-2 mt-2 justify-center">
+                ${car.images.map((img, index) => `
+                  <img src="${img}" alt="${car.model} - Miniatura ${index + 1}" class="w-16 h-12 object-cover rounded-lg cursor-pointer" onclick="changeImage(${car.id}, ${index})" loading="lazy">
+                `).join('')}
+              </div>
+            </div>
+            <h3 class="text-xl font-semibold mt-4">${car.model}</h3>
+            <p class="text-gray-300">Marca: ${car.brand}</p>
+            <p class="text-gray-300">Ano: ${car.year}</p>
+            <p class="text-gray-300">Quilometragem: ${car.mileage.toLocaleString('pt-BR')} km</p>
+            <p class="text-gray-300">Localização: ${car.location}</p>
+            <p class="text-gray-300">Condição: ${car.condition}</p>
+            <p class="text-primary font-bold mt-2">R$ ${car.price.toLocaleString('pt-BR')}</p>
+            <div class="flex justify-between mt-4">
+              <button onclick="viewDetails(${car.id})" class="btn-primary text-white py-2 px-4 rounded-lg transition" aria-label="Ver mais detalhes do ${car.model}">Ver Mais</button>
+              <a href="https://wa.me/?text=Olá,%20estou%20interessado%20no%20${encodeURIComponent(car.model)}.%20Pode%20me%20enviar%20mais%20detalhes?" target="_blank" class="bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 transition" aria-label="Contactar via WhatsApp">WhatsApp</a>
+            </div>
+          </div>
+        `;
+        carList.insertAdjacentHTML('beforeend', carCard);
+      });
+    }
+
+    // Image gallery functionality
+    const currentImageIndices = {};
+
+    function changeImage(carId, index) {
+      currentImageIndices[carId] = index;
+      const mainImage = document.getElementById(`mainImage_${carId}`);
+      mainImage.src = cars.find(car => car.id === carId).images[index];
+      mainImage.alt = `${cars.find(car => car.id === carId).model} - Imagem ${index + 1}`;
+      updateNavigationButtons(carId);
+    }
+
+    function prevImage(carId) {
+      if (currentImageIndices[carId] > 0) {
+        currentImageIndices[carId]--;
+        changeImage(carId, currentImageIndices[carId]);
+      }
+    }
+
+    function nextImage(carId) {
+      const car = cars.find(car => car.id === carId);
+      if (currentImageIndices[carId] < car.images.length - 1) {
+        currentImageIndices[carId]++;
+        changeImage(carId, currentImageIndices[carId]);
+      }
+    }
+
+    function updateNavigationButtons(carId) {
+      const prevButton = document.getElementById(`prevImage_${carId}`);
+      const nextButton = document.getElementById(`nextImage_${carId}`);
+      const car = cars.find(car => car.id === carId);
+      prevButton.disabled = currentImageIndices[carId] === 0;
+      nextButton.disabled = currentImageIndices[carId] === car.images.length - 1;
+      prevButton.classList.toggle('opacity-50', prevButton.disabled);
+      nextButton.classList.toggle('opacity-50', nextButton.disabled);
+    }
+
+    // Initialize image indices
+    cars.forEach(car => {
+      currentImageIndices[car.id] = 0;
+    });
+
+    // Initial render for car listings, top sellers, and latest offers
+    renderCars(cars, 'carList');
+    renderCars(cars.slice(0, 3), 'topSellers'); // Example: Show first 3 as top sellers
+    renderCars(cars.slice(2, 5), 'latestOffers'); // Example: Show last 3 as latest offers
+
+    // Search and filter functionality
+    document.getElementById('searchInput').addEventListener('input', filterCars);
+    document.getElementById('brandFilter').addEventListener('change', filterCars);
+    document.getElementById('yearFilter').addEventListener('change', filterCars);
+    document.getElementById('priceFilter').addEventListener('change', filterCars);
+    document.getElementById('locationFilter').addEventListener('input', filterCars);
+    document.getElementById('mileageFilter').addEventListener('input', filterCars);
+
+    function filterCars() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const brand = document.getElementById('brandFilter').value;
+      const year = document.getElementById('yearFilter').value;
+      const price = document.getElementById('priceFilter').value;
+      const location = document.getElementById('locationFilter').value.toLowerCase();
+      const mileage = document.getElementById('mileageFilter').value;
+
+      let filteredCars = cars;
+
+      if (search) {
+        filteredCars = filteredCars.filter(car => car.model.toLowerCase().includes(search));
+      }
+      if (brand) {
+        filteredCars = filteredCars.filter(car => car.brand === brand);
+      }
+      if (year) {
+        filteredCars = filteredCars.filter(car => {
+          if (year === '2010') return car.year < 2010;
+          if (year === '2015') return car.year >= 2010 && car.year < 2015;
+          if (year === '2020') return car.year >= 2015 && car.year < 2020;
+          if (year === '2025') return car.year >= 2020 && car.year <= 2025;
+          return true;
+        });
+      }
+      if (price) {
+        filteredCars = filteredCars.filter(car => {
+          if (price === '30000') return car.price <= 30000;
+          if (price === '50000') return car.price <= 50000;
+          if (price === '50001') return car.price > 50000;
+          return true;
+        });
+      }
+      if (location) {
+        filteredCars = filteredCars.filter(car => car.location.toLowerCase().includes(location));
+      }
+      if (mileage) {
+        filteredCars = filteredCars.filter(car => car.mileage <= parseInt(mileage));
+      }
+
+      renderCars(filteredCars, 'carList');
+    }
+
+    // Contact form submission
+    function submitContact() {
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+      const feedback = document.getElementById('contactFeedback');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (name && email && message && emailRegex.test(email)) {
+        feedback.textContent = 'Mensagem enviada com sucesso!';
+        feedback.className = 'mt-4 text-sm text-green-500';
+        document.getElementById('contactName').value = '';
+        document.getElementById('contactEmail').value = '';
+        document.getElementById('contactMessage').value = '';
+        setTimeout(() => {
+          feedback.textContent = '';
+        }, 3000);
+      } else {
+        feedback.textContent = 'Por favor, preencha todos os campos corretamente.';
+        feedback.className = 'mt-4 text-sm text-red-500';
+      }
+    }
+
+    // Registration form submission
+    function submitRegistration() {
+      const name = document.getElementById('registerName').value.trim();
+      const email = document.getElementById('registerEmail').value.trim();
+      const password = document.getElementById('registerPassword').value.trim();
+      const confirmPassword = document.getElementById('confirmPassword').value.trim();
+      const terms = document.getElementById('terms').checked;
+      const feedback = document.getElementById('registerFeedback');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (name && email && password && confirmPassword && terms && emailRegex.test(email) && password === confirmPassword) {
+        feedback.textContent = 'Cadastro realizado com sucesso!';
+        feedback.className = 'mt-4 text-sm text-green-500';
+        document.getElementById('registerName').value = '';
+        document.getElementById('registerEmail').value = '';
+        document.getElementById('registerPassword').value = '';
+        document.getElementById('confirmPassword').value = '';
+        document.getElementById('terms').checked = false;
+        setTimeout(() => {
+          feedback.textContent = '';
+        }, 3000);
+      } else {
+        feedback.textContent = 'Por favor, preencha todos os campos corretamente e aceite os termos.';
+        feedback.className = 'mt-4 text-sm text-red-500';
+      }
+    }
+
+    // Car listing submission (simulated)
+    function submitCarListing() {
+      const model = document.getElementById('carModel').value.trim();
+      const year = document.getElementById('carYear').value.trim();
+      const price = document.getElementById('carPrice').value.trim();
+      const mileage = document.getElementById('carMileage').value.trim();
+      const location = document.getElementById('carLocation').value.trim();
+      const feedback = document.getElementById('listingFeedback');
+
+      if (model && year && price && mileage && location) {
+        feedback.textContent = 'Anúncio enviado para revisão!';
+        feedback.className = 'mt-4 text-sm text-green-500';
+        document.getElementById('carModel').value = '';
+        document.getElementById('carYear').value = '';
+        document.getElementById('carPrice').value = '';
+        document.getElementById('carMileage').value = '';
+        document.getElementById('carLocation').value = '';
+        setTimeout(() => {
+          feedback.textContent = '';
+        }, 3000);
+      } else {
+        feedback.textContent = 'Por favor, preencha todos os campos corretamente.';
+        feedback.className = 'mt-4 text-sm text-red-500';
+      }
+    }
+
+    // View car details (links to secondary pages)
+    function viewDetails(carId) {
+      const car = cars.find(car => car.id === carId);
+      let pageUrl;
+      switch (car.id) {
+        case 1:
+          pageUrl = 'fiat-palio-2015.html';
+          break;
+        case 2:
+          pageUrl = 'volkswagen-gol-2018.html';
+          break;
+        case 3:
+          pageUrl = 'chevrolet-onix-2020.html';
+          break;
+        case 4:
+          pageUrl = 'fiat-uno-2012.html';
+          break;
+        case 5:
+          pageUrl = 'volkswagen-fox-2016.html';
+          break;
+        default:
+          return; // Fallback in case of invalid carId
+      }
+      window.location.href = pageUrl;
+    }
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
